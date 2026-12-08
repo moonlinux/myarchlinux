@@ -4,11 +4,10 @@
 # Contributor: Dragan Simic <dsimic@buserror.io>
 # Contributor: Anand Moon <linux.amoon@gmail.com>
 
-# https://cdn.kernel.org/pub/linux/kernel/v6.x/${_srcname}.tar.xz                  # Kernel source
 
 pkgbase=linux-armv7
-pkgver=7.2.2
-pkgrel=2
+pkgver=7.3.8
+pkgrel=8
 _newversion=false
 _stopbuild=false    # Will also stop if ${_newversion} is true
 _srcname="linux-${pkgver/%.0/}"
@@ -20,12 +19,12 @@ license=('GPL2')
 makedepends=('xmlto' 'docbook-xsl' 'kmod' 'inetutils' 'bc' 'git' 'dtc' 'uboot-tools' 'pahole')
 options=('!strip')
 
-source=("https://cdn.kernel.org/pub/linux/kernel/v6.x/${_srcname}.tar.xz"
+source=("https://cdn.kernel.org/pub/linux/kernel/v7.x/${_srcname}.tar.xz"
 	'config'
 	'linux.preset')
 
-sha256sums=('303079a8250b8f381f82b03f90463d12ac98d4f6b149b761ea75af1323521357'
-	'6bf362e9d8818634eaf0d32af01d90099ad87a2533f42f05ff0effd742b6e387'
+sha256sums=('92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec'
+	'107a155d7bb02965de275c65b9894f9ca5dfe2ac2b1055ed639eeb9ef8d0a0b0'
 	'66644820faa950a5fc59181f5aefcbed6d7ed652b29aee69979a2be2a032025d')
 
 export KBUILD_BUILD_HOST=archlinux-armv7
@@ -121,10 +120,10 @@ build() {
   # applying device tree overlays in U-Boot
   make ${MAKEFLAGS} DTC_FLAGS="-@" dtbs
 
-  if grep -q '^CONFIG_DEBUG_INFO_BTF=y' .config; then
-    # Generate vmlinux.h
-    bpftool btf dump file vmlinux format c > vmlinux.h
-  fi
+#  if grep -q '^CONFIG_DEBUG_INFO_BTF=y' .config; then
+#    # Generate vmlinux.h
+#    bpftool btf dump file vmlinux format c > vmlinux.h
+#  fi
 }
 
 _package() {
