@@ -4,18 +4,17 @@
 # Contributor: Dragan Simic <dsimic@buserror.io>
 # Contributor: Anand Moon <linux.amoon@gmail.com>
 
-_rcver=7.3
-_rcrel=1
+_rcver=7.4
+_rcrel=6
 
 pkgbase=linux-armv7-rc
 _srcname=linux-${_rcver}-rc${_rcrel}
 _newversion=false
 _stopbuild=false    # Will also stop if ${_newversion} is true
-_srcname="linux-${pkgver/.rc/-rc}"
 _kernelname="${pkgbase#linux}"
 _desc="multi v7 multi-platform (release candidate)"
 pkgver=${_rcver}.rc${_rcrel}
-pkgrel=1
+pkgrel=6
 arch=('armv7h')
 url="http://www.kernel.org/"
 license=('GPL2')
@@ -26,8 +25,8 @@ source=("https://git.kernel.org/torvalds/t/${_srcname}.tar.gz"                  
 	'config'
 	'linux.preset')
 
-sha256sums=('1a4be2fe6b5246aa4ac8987a8a4af34c42a8dd7d08b46ab48516bcc1befbcd83'
-	'71d906221472dcb633327d642902d874c4d7e95bdc3070441d3da593a00560f4'
+sha256sums=('82992140f2ad30987797e29b35a68e84dcbd6a51d4e66815ebb26952429eb825'
+	'a151736c40c3bb23aa92e5dd35b22c9b90168b784a5bee06fc3ddd25466e9cbe'
 	'66644820faa950a5fc59181f5aefcbed6d7ed652b29aee69979a2be2a032025d')
 
 export KBUILD_BUILD_HOST=archlinux-armv7
@@ -70,7 +69,7 @@ prepare() {
   sed -ri "s|^(EXTRAVERSION =)(.*)|\1 \2-${pkgrel}|" Makefile
 
   # Enable some config options
-  # ./scripts/config -e PROVE_LOCKING -e DEBUG_RT_MUTEXES  -e DEBUG_MUTEXES -e DEBUG_ATOMIC_SLEEP
+  ./scripts/config -e PROVE_LOCKING -e DEBUG_RT_MUTEXES  -e DEBUG_MUTEXES -e DEBUG_ATOMIC_SLEEP
 
   # Enable Kasan config options
   # ./scripts/config -e KASAN -e KASAN_GENERIC  -e KASAN_INLINE -e KASAN_STACK -e KASAN_VMALLOC -e KASAN_EXTRA_INFO
@@ -123,10 +122,10 @@ build() {
   # applying device tree overlays in U-Boot
   make ${MAKEFLAGS} DTC_FLAGS="-@" dtbs
 
-  if grep -q '^CONFIG_DEBUG_INFO_BTF=y' .config; then
-    # Generate vmlinux.h
-    bpftool btf dump file vmlinux format c > vmlinux.h
-  fi
+#  if grep -q '^CONFIG_DEBUG_INFO_BTF=y' .config; then
+#    # Generate vmlinux.h
+#    bpftool btf dump file vmlinux format c > vmlinux.h
+#  fi
 }
 
 _package() {
